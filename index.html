@@ -1,9 +1,9 @@
-DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>El Viejo Pancho - Pizzería</title>
+    <title>LA MUZZA - Pizzería</title>
     <!-- Font Awesome para iconos -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
@@ -39,25 +39,27 @@ DOCTYPE html>
 
         header {
             text-align: center;
-            padding: 25px 0;
+            padding: 30px 0;
             border-bottom: 3px solid var(--rojo);
             margin-bottom: 20px;
             background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
         }
 
         .logo-container {
-            margin-bottom: 10px;
             display: flex;
             justify-content: center;
+            align-items: center;
         }
 
-        .main-logo {
-            max-width: 280px;
-            height: auto;
-            display: block;
-            border: 2px solid var(--amarillo);
-            border-radius: 8px;
-            box-shadow: 0 0 20px rgba(214, 40, 40, 0.4);
+        /* Estilo para el título de texto que reemplaza al logo */
+        .main-title {
+            color: var(--amarillo);
+            font-size: 2.8rem;
+            margin: 0;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(214, 40, 40, 0.6);
         }
 
         .btn-maps {
@@ -213,8 +215,8 @@ DOCTYPE html>
     <div class="container">
         <header>
             <div class="logo-container">
-                <!-- Logo desde GitHub -->
-                <img src="https://raw.githubusercontent.com/jotacege68-lgtm/DEMO-VIEJO-PANCHO/refs/heads/main/1774281870711.png" alt="Pizzería El Viejo Pancho" class="main-logo">
+                <!-- Título en texto en lugar de imagen -->
+                <h1 class="main-title">LA MUZZA</h1>
             </div>
         </header>
 
@@ -363,7 +365,7 @@ DOCTYPE html>
             if (direccion === "") { alert("Por favor, ingresa tu dirección."); return; }
 
             const telefono = "59895738828";
-            let mensaje = "*PEDIDO - EL VIEJO PANCHO*%0A%0A";
+            let mensaje = "*PEDIDO - LA MUZZA*%0A%0A";
             for (const item in carrito) {
                 if (carrito[item].cantidad > 0) {
                     mensaje += `• *${carrito[item].cantidad}x* ${item.replace(/-/g, ' ')}%0A`;
@@ -375,3 +377,5 @@ DOCTYPE html>
     </script>
 </body>
 </html>
+
+
