@@ -3,8 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>LA MUZZA - Pizzería</title>
-    <!-- Font Awesome para iconos -->
+    <title>LA MUZZA - Pizzería Dinámica</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
@@ -45,13 +44,6 @@
             background: linear-gradient(180deg, #1a1a1a 0%, #0a0a0a 100%);
         }
 
-        .logo-container {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        /* Estilo para el título de texto que reemplaza al logo */
         .main-title {
             color: var(--amarillo);
             font-size: 2.8rem;
@@ -75,7 +67,6 @@
             margin-bottom: 30px;
             font-weight: 800;
             text-transform: uppercase;
-            box-shadow: 0 4px 15px rgba(251, 192, 45, 0.2);
             border: 1px solid rgba(0,0,0,0.1);
         }
 
@@ -152,12 +143,10 @@
             color: var(--blanco);
         }
 
-        /* Footer del Carrito Fijo */
+        /* Footer del Carrito */
         .footer-cart {
             position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
+            bottom: 0; left: 0; right: 0;
             background: #111;
             border-top: 4px solid var(--rojo);
             padding: 20px;
@@ -165,10 +154,7 @@
             box-shadow: 0 -10px 40px rgba(0,0,0,0.9);
         }
 
-        .cart-inner {
-            max-width: 600px;
-            margin: 0 auto;
-        }
+        .cart-inner { max-width: 600px; margin: 0 auto; }
 
         .input-direccion {
             width: 100%;
@@ -207,119 +193,92 @@
         }
 
         details summary { list-style: none; outline: none; cursor: pointer; }
-        details summary::-webkit-details-marker { display: none; }
     </style>
 </head>
 <body>
 
     <div class="container">
         <header>
-            <div class="logo-container">
-                <!-- Título en texto en lugar de imagen -->
-                <h1 class="main-title">LA MUZZA</h1>
-            </div>
+            <h1 class="main-title">LA MUZZA</h1>
         </header>
 
-        <!-- Botón de Ubicación con el Link Real -->
-        <a href="https://maps.app.goo.gl/emBovVgyMAiY8orq5" target="_blank" class="btn-maps">
+        <a href="https://maps.google.com" target="_blank" class="btn-maps">
             <i class="fa-solid fa-location-dot"></i> CÓMO LLEGAR AL LOCAL
         </a>
 
-        <!-- CATEGORÍA PIZZAS -->
         <details open>
             <summary class="categoria-titulo">
                 <i class="fa-solid fa-pizza-slice"></i> PIZZAS
             </summary>
             
             <div class="producto-card">
-                <div class="producto-info"><h3>Pizza</h3><span>$250</span></div>
+                <div class="producto-info"><h3>Pizza</h3><span id="p-pizza">$...</span></div>
                 <div class="controles">
-                    <button class="btn-control minus" onclick="cambiarCantidad('Pizza', 250, -1)">-</button>
-                    <span class="cantidad-display" id="qty-Pizza">0</span>
-                    <button class="btn-control" onclick="cambiarCantidad('Pizza', 250, 1)">+</button>
+                    <button class="btn-control minus" onclick="cambiarCantidad('pizza', -1)">-</button>
+                    <span class="cantidad-display" id="qty-pizza">0</span>
+                    <button class="btn-control" onclick="cambiarCantidad('pizza', 1)">+</button>
                 </div>
             </div>
 
             <div class="producto-card">
-                <div class="producto-info"><h3>Muzzarella</h3><span>$320</span></div>
+                <div class="producto-info"><h3>Muzzarella</h3><span id="p-muzzarella">$...</span></div>
                 <div class="controles">
-                    <button class="btn-control minus" onclick="cambiarCantidad('Muzzarella', 320, -1)">-</button>
-                    <span class="cantidad-display" id="qty-Muzzarella">0</span>
-                    <button class="btn-control" onclick="cambiarCantidad('Muzzarella', 320, 1)">+</button>
+                    <button class="btn-control minus" onclick="cambiarCantidad('muzzarella', -1)">-</button>
+                    <span class="cantidad-display" id="qty-muzzarella">0</span>
+                    <button class="btn-control" onclick="cambiarCantidad('muzzarella', 1)">+</button>
                 </div>
             </div>
 
             <div class="producto-card">
-                <div class="producto-info"><h3>Fainá</h3><span>$80</span></div>
+                <div class="producto-info"><h3>Fainá</h3><span id="p-faina">$...</span></div>
                 <div class="controles">
-                    <button class="btn-control minus" onclick="cambiarCantidad('Faina', 80, -1)">-</button>
-                    <span class="cantidad-display" id="qty-Faina">0</span>
-                    <button class="btn-control" onclick="cambiarCantidad('Faina', 80, 1)">+</button>
+                    <button class="btn-control minus" onclick="cambiarCantidad('faina', -1)">-</button>
+                    <span class="cantidad-display" id="qty-faina">0</span>
+                    <button class="btn-control" onclick="cambiarCantidad('faina', 1)">+</button>
                 </div>
             </div>
         </details>
 
-        <!-- CATEGORÍA MINUTAS -->
         <details open>
             <summary class="categoria-titulo">
                 <i class="fa-solid fa-utensils"></i> MINUTAS
             </summary>
             
             <div class="producto-card">
-                <div class="producto-info"><h3>Milanesas</h3><span>$380</span></div>
+                <div class="producto-info"><h3>Milanesas</h3><span id="p-milanesas">$...</span></div>
                 <div class="controles">
-                    <button class="btn-control minus" onclick="cambiarCantidad('Milanesas', 380, -1)">-</button>
-                    <span class="cantidad-display" id="qty-Milanesas">0</span>
-                    <button class="btn-control" onclick="cambiarCantidad('Milanesas', 380, 1)">+</button>
+                    <button class="btn-control minus" onclick="cambiarCantidad('milanesas', -1)">-</button>
+                    <span class="cantidad-display" id="qty-milanesas">0</span>
+                    <button class="btn-control" onclick="cambiarCantidad('milanesas', 1)">+</button>
                 </div>
             </div>
 
             <div class="producto-card">
-                <div class="producto-info"><h3>Chivitos</h3><span>$450</span></div>
+                <div class="producto-info"><h3>Chivitos</h3><span id="p-chivitos">$...</span></div>
                 <div class="controles">
-                    <button class="btn-control minus" onclick="cambiarCantidad('Chivitos', 450, -1)">-</button>
-                    <span class="cantidad-display" id="qty-Chivitos">0</span>
-                    <button class="btn-control" onclick="cambiarCantidad('Chivitos', 450, 1)">+</button>
-                </div>
-            </div>
-
-            <div class="producto-card">
-                <div class="producto-info"><h3>Sándwich Caliente</h3><span>$220</span></div>
-                <div class="controles">
-                    <button class="btn-control minus" onclick="cambiarCantidad('Sandwich-Caliente', 220, -1)">-</button>
-                    <span class="cantidad-display" id="qty-Sandwich-Caliente">0</span>
-                    <button class="btn-control" onclick="cambiarCantidad('Sandwich-Caliente', 220, 1)">+</button>
+                    <button class="btn-control minus" onclick="cambiarCantidad('chivitos', -1)">-</button>
+                    <span class="cantidad-display" id="qty-chivitos">0</span>
+                    <button class="btn-control" onclick="cambiarCantidad('chivitos', 1)">+</button>
                 </div>
             </div>
         </details>
 
-        <!-- CATEGORÍA BEBIDAS -->
         <details open>
             <summary class="categoria-titulo">
                 <i class="fa-solid fa-bottle-water"></i> BEBIDAS
             </summary>
             
             <div class="producto-card">
-                <div class="producto-info"><h3>Refresco 600ml</h3><span>$110</span></div>
+                <div class="producto-info"><h3>Refresco 600ml</h3><span id="p-refresco-600ml">$...</span></div>
                 <div class="controles">
-                    <button class="btn-control minus" onclick="cambiarCantidad('Refresco-600ml', 110, -1)">-</button>
-                    <span class="cantidad-display" id="qty-Refresco-600ml">0</span>
-                    <button class="btn-control" onclick="cambiarCantidad('Refresco-600ml', 110, 1)">+</button>
-                </div>
-            </div>
-
-            <div class="producto-card">
-                <div class="producto-info"><h3>Cerveza 1L</h3><span>$220</span></div>
-                <div class="controles">
-                    <button class="btn-control minus" onclick="cambiarCantidad('Cerveza-1L', 220, -1)">-</button>
-                    <span class="cantidad-display" id="qty-Cerveza-1L">0</span>
-                    <button class="btn-control" onclick="cambiarCantidad('Cerveza-1L', 220, 1)">+</button>
+                    <button class="btn-control minus" onclick="cambiarCantidad('refresco-600ml', -1)">-</button>
+                    <span class="cantidad-display" id="qty-refresco-600ml">0</span>
+                    <button class="btn-control" onclick="cambiarCantidad('refresco-600ml', 1)">+</button>
                 </div>
             </div>
         </details>
     </div>
 
-    <!-- PIE DE PÁGINA: CARRITO -->
     <div class="footer-cart">
         <div class="cart-inner">
             <input type="text" id="direccion" class="input-direccion" placeholder="📍 Dirección para el delivery...">
@@ -335,21 +294,60 @@
         </div>
     </div>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyAW6Rg4om7sCgl1NK64GPwDZRt5Xx4ioRU",
+            authDomain: "fir-la-muzza.firebaseapp.com",
+            projectId: "fir-la-muzza",
+            storageBucket: "fir-la-muzza.firebasestorage.app",
+            messagingSenderId: "753390414138",
+            appId: "1:753390414138:web:7181357926721f0ff64803"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
         let carrito = {};
         let total = 0;
 
-        function cambiarCantidad(nombre, precio, delta) {
-            if (!carrito[nombre]) {
-                carrito[nombre] = { precio: precio, cantidad: 0 };
-            }
-            carrito[nombre].cantidad += delta;
-            if (carrito[nombre].cantidad < 0) carrito[nombre].cantidad = 0;
+        // IDs exactos que pusiste en Firestore
+        const productosDB = ['pizza', 'muzzarella', 'faina', 'milanesas', 'chivitos', 'refresco-600ml'];
 
-            const display = document.getElementById(`qty-${nombre}`);
-            if(display) display.innerText = carrito[nombre].cantidad;
+        // Escuchar precios en tiempo real
+        productosDB.forEach(idProd => {
+            onSnapshot(doc(db, "productos", idProd), (docSnap) => {
+                if (docSnap.exists()) {
+                    const precioNube = docSnap.data().precio;
+                    
+                    // Actualizar interfaz
+                    const el = document.getElementById(`p-${idProd}`);
+                    if(el) el.innerText = `$${precioNube}`;
+
+                    // Actualizar lógica del carrito
+                    if (!carrito[idProd]) {
+                        carrito[idProd] = { precio: precioNube, cantidad: 0 };
+                    } else {
+                        carrito[idProd].precio = precioNube;
+                    }
+                    recalcularTotal();
+                }
+            });
+        });
+
+        // Funciones globales para los botones de la web
+        window.cambiarCantidad = (id, delta) => {
+            if (!carrito[id]) return;
+
+            carrito[id].cantidad += delta;
+            if (carrito[id].cantidad < 0) carrito[id].cantidad = 0;
+
+            const display = document.getElementById(`qty-${id}`);
+            if(display) display.innerText = carrito[id].cantidad;
             recalcularTotal();
-        }
+        };
 
         function recalcularTotal() {
             total = 0;
@@ -359,7 +357,7 @@
             document.getElementById('total-display').innerText = `$${total}`;
         }
 
-        function enviarPedido() {
+        window.enviarPedido = () => {
             const direccion = document.getElementById('direccion').value.trim();
             if (total === 0) { alert("¡Socio! No has elegido nada."); return; }
             if (direccion === "") { alert("Por favor, ingresa tu dirección."); return; }
@@ -368,14 +366,12 @@
             let mensaje = "*PEDIDO - LA MUZZA*%0A%0A";
             for (const item in carrito) {
                 if (carrito[item].cantidad > 0) {
-                    mensaje += `• *${carrito[item].cantidad}x* ${item.replace(/-/g, ' ')}%0A`;
+                    mensaje += `• *${carrito[item].cantidad}x* ${item.toUpperCase().replace(/-/g, ' ')}%0A`;
                 }
             }
             mensaje += `%0A*TOTAL A PAGAR: $${total}*%0A%0A🏠 *Dirección:* ${direccion}`;
             window.open(`https://wa.me/${telefono}?text=${mensaje}`, '_blank');
-        }
+        };
     </script>
 </body>
 </html>
-
-
